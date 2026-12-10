@@ -6,7 +6,6 @@ __pycache__/
 web/
 
 # Too large for GitHub (~200 MB); re-create it with gee/tokyo_heat.js.
-data/gee/Tokyo_LST_seasonal_2019_2025_GREATER_TOKYO.tif
+data/Tokyo_LST_seasonal_2019_2025_GREATER_TOKYO.tif
 
-data/ground/
 archive/

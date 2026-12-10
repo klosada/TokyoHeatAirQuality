@@ -5,5 +5,3 @@ shapely==2.2.0
 pyproj==3.8.0
 rasterio==1.5.2
 scipy==1.18.1
-libpysal==4.15.1
-esda==2.10.0

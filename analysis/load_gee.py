@@ -1,4 +1,4 @@
-"""Load the Earth Engine exports in data/gee/ and drop cloudy days.
+"""Load the Earth Engine exports in data/ and drop cloudy days.
 
 Column names stay as exported, e.g. no2_1330_median = NO2 at ~1:30 pm, median across Greater Tokyo.
 Run `python -m analysis.load_gee` for a quick data check.
@@ -12,7 +12,7 @@ import rasterio
 from rasterio.features import rasterize
 
 ROOT = Path(__file__).resolve().parents[1]
-GEE_DIR = ROOT / "data" / "gee"
+GEE_DIR = ROOT / "data"
 TAG = "2019_2025_GREATER_TOKYO"
 AOI = "GREATER_TOKYO"
 

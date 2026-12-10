@@ -19,7 +19,7 @@ Code behind the [project page](https://katherinelosada.com/tokyo-aq-heat/): sate
 gee/
   tokyo_heat.js         surface and air temperature, land cover, hex grid, seasonal GeoTIFFs
   tokyo_airquality.js   daily NO2 and CO, seasonal GeoTIFFs
-data/gee/             Earth Engine exports
+data/                 Earth Engine exports
 analysis/
   load_gee.py           loads the exports and drops cloudy days
   stats.py              monthly and yearly summaries, hot days, correlations, hex classes

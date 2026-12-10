@@ -105,7 +105,7 @@ def no2_peak_temperatures(within=0.9):
 
 
 def no2_temp_correlation():
-    """Pearson r of daily NO2 with air temperature at ~1:30 pm, overall and within each season."""
+    """Correlation (r) of daily NO2 with air temperature at ~1:30 pm, overall and per season."""
     d = daily_no2_temp()
     out = {"all": pearsonr(d[NO2], d[T2M_1330])}
     for s, g in d.groupby("season", observed=True):
@@ -121,7 +121,7 @@ def hexes_for(season="JJA", period="all"):
 
 
 def hex_correlations():
-    """Pearson r between hex values in each season (all-years composite)."""
+    """Correlation (r) between hex values in each season (all years)."""
     rows = []
     for s in L.SEASONS:
         g = hexes_for(s)
@@ -180,17 +180,6 @@ def hotspot_summary(season="JJA"):
             "n_every_year": int((hotspot_years(season) == len(L.YEARS)).sum())}
 
 
-def morans_i(season="JJA"):
-    """Moran's I for hex LST and NO2: how clustered the values are."""
-    from esda.moran import Moran
-    from libpysal.weights import Queen
-
-    gdf = L.load_hex_grid().merge(hexes_for(season), on="hex_id").to_crs(L.GRID_CRS)
-    w = Queen.from_dataframe(gdf, use_index=False, silence_warnings=True)
-    w.transform = "r"
-    return {v: Moran(gdf[v].to_numpy(), w, permutations=999).I for v in ["lst_1030", "no2_1330"]}
-
-
 def summary():
     """Numbers used on the project page."""
     return {
@@ -217,7 +206,6 @@ if __name__ == "__main__":
           f">50% green {bt['lst_green']:.1f} C (n={bt['n_green']}), +{bt['lst_per_10pp_built']:.2f} C per +10 pp built")
     print(f"Summer high heat + high NO2: {hs['n_hexes']}/{hs['n_total']} hexes, "
           f"{hs['built_hotspot']:.0f}% built vs {hs['built_other']:.0f}% elsewhere, {hs['n_every_year']} every summer")
-    print("Moran's I (summer):", {k: round(v, 2) for k, v in morans_i("JJA").items()})
     print(hex_correlations().round(2))
     print(annual()[[NO2, CO, f"{T2M_1030}_summer", f"{LST}_summer", "hot_days", "extreme_days"]].round(1))
     print(no2_by_temperature().round(1))
