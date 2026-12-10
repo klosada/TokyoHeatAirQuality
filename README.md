@@ -1,6 +1,6 @@
 # Heat Islands & Air Quality Across Greater Tokyo
 
-Code behind the [project page](https://katherinelosada.com/tokyo-aq-heat/): satellite heat and air quality data for Greater Tokyo
+Code behind the [project page](https://katherinelosada.com/projects/tokyo-aq-heat/): satellite heat and air quality data for Greater Tokyo
 (Tokyo, Kanagawa, Chiba and Saitama), 2019–2025, processed in Google Earth Engine and analyzed in Python.
 
 ## Data
